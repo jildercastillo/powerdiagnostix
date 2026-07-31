@@ -1,0 +1,6 @@
+{
+  "name": "POWERDIAGNOSTIX",
+  "description": "Sistema de extracción automatizada de recibos de energía eléctrica, formato Batch de Consumo/Costos, cuadro de analítica de calidad de energía y recomendaciones técnicas con sincronización a Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

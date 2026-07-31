@@ -1,0 +1,72 @@
+import { GroupSede, MONTHS_LIST, AppUser } from '../types';
+
+export const CLEAN_EMPTY_GROUP: GroupSede = {
+  id: 'sede-principal-1',
+  name: 'Sede Principal',
+  company: 'CAT ENERGY',
+  supplyNumber: '10000001',
+  provider: 'Enosa',
+  tariff: 'MT3',
+  voltageLevel: '22.9 kV',
+  customColumnsConsumption: [],
+  customColumnsCost: [],
+  consumptionData: MONTHS_LIST.map((m) => ({
+    month: m,
+    provider: 'Enosa',
+    tariff: 'MT3',
+    contractedPower: 0,
+    activeEnergyHP: 0,
+    activeEnergyHFP: 0,
+    activeEnergyTotal: 0,
+    reactiveEnergy: 0,
+    powerHP: 0,
+    powerHFP: 0,
+    powerTotal: 0,
+    powerNetUseHP: 0,
+  })),
+  costData: MONTHS_LIST.map((m) => ({
+    month: m,
+    fixedCharge: 0,
+    maintenanceFee: 0,
+    activeEnergyCostHP: 0,
+    activeEnergyCostHFP: 0,
+    networkUseCostHP: 0,
+    generationPowerCostHP: 0,
+    compInterest: 0,
+    excessReactiveCost: 0,
+    excessPowerCost: 0,
+    subtotal: 0,
+    igv: 0,
+    roundingBalance: 0,
+    rounding: 0,
+    lerContribution: 0,
+    foseContribution: 0,
+    peajesOther: 0,
+    total: 0,
+  })),
+};
+
+export const INITIAL_GROUPS: GroupSede[] = [CLEAN_EMPTY_GROUP];
+
+export const DEFAULT_USERS: AppUser[] = [
+  {
+    id: 'usr_admin_1',
+    name: 'Ing. Carlos Eduardo (Administrador)',
+    email: 'admin',
+    password: '123456',
+    role: 'admin',
+    assignedSedes: ['all'],
+    status: 'active',
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: 'usr_analyst_1',
+    name: 'Usuario Prueba (Analista)',
+    email: 'usuario',
+    password: '123456',
+    role: 'user',
+    assignedSedes: ['sede-principal-1', 'all'],
+    status: 'active',
+    createdAt: new Date().toISOString(),
+  },
+];
